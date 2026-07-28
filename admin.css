@@ -1,0 +1,145 @@
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  min-height:100vh; background:#070912; color:#E9EAF4; font-family:'Tajawal',sans-serif;
+}
+
+.admin-shell{ max-width: 1180px; margin:0 auto; padding: 40px 24px 80px; }
+.admin-topbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:36px; }
+.admin-topbar .brand{ font-family:'JetBrains Mono',monospace; font-weight:700; letter-spacing:2px; font-size:18px; }
+.admin-topbar a.back{ font-size:13.5px; color:#8A90AE; text-decoration:none; }
+.admin-topbar a.back:hover{ color:#fff; }
+
+/* login screen */
+.login-wrap{
+  min-height: 100vh; display:flex; align-items:center; justify-content:center; padding: 20px;
+}
+.login-card{
+  width: 100%; max-width: 380px;
+  background: #12172A; border:1px solid rgba(255,255,255,0.08);
+  border-radius: 18px; padding: 38px 32px;
+}
+.login-card h1{ font-family:'JetBrains Mono',monospace; font-size:20px; margin-bottom:6px; letter-spacing:1px; }
+.login-card p.hint{ color:#8A90AE; font-size:13px; margin-bottom:26px; }
+.field{ margin-bottom:18px; }
+.field label{ display:block; font-size:13px; color:#8A90AE; margin-bottom:7px; }
+.field input{
+  width:100%; padding:12px 14px; border-radius:10px;
+  background:#0E1324; border:1px solid rgba(255,255,255,0.1); color:#fff; font-size:14.5px;
+  font-family: inherit;
+}
+.field input:focus{ outline:none; border-color:#6C5CE7; }
+.login-btn{
+  width:100%; padding:13px; border-radius:10px; border:none; cursor:pointer;
+  background: linear-gradient(120deg,#6C5CE7,#00D9C0); color:#050614; font-weight:700; font-size:15px;
+  margin-top:6px;
+}
+.login-error{ color:#FF6B6B; font-size:13px; margin-top:14px; display:none; }
+
+/* dashboard layout */
+.admin-grid{ display:grid; grid-template-columns: 320px 1fr; gap:24px; align-items:start; }
+@media (max-width: 900px){ .admin-grid{ grid-template-columns: 1fr; } }
+.panel{
+  background:#12172A; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px;
+}
+.panel h2{ font-size:15px; font-family:'JetBrains Mono',monospace; letter-spacing:1px; color:#00D9C0; margin-bottom:18px; }
+.panel + .panel{ margin-top:24px; }
+.row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:12px; }
+.row label{ font-size:13.5px; color:#C7CAE0; }
+.row input[type=color]{ width:44px; height:32px; border:none; border-radius:8px; background:none; cursor:pointer; }
+select, .admin-shell input[type=text], .admin-shell input[type=url], .admin-shell textarea{
+  width:100%; padding:10px 12px; border-radius:9px; background:#0E1324; border:1px solid rgba(255,255,255,0.1);
+  color:#fff; font-size:13.5px; font-family:inherit;
+}
+select:focus, .admin-shell input:focus, .admin-shell textarea:focus{ outline:none; border-color:#6C5CE7; }
+.seg{ display:flex; background:#0E1324; border-radius:9px; padding:3px; gap:3px; }
+.seg button{
+  flex:1; padding:8px; border:none; background:none; color:#8A90AE; border-radius:7px; cursor:pointer; font-size:13px; font-family:inherit;
+}
+.seg button.active{ background:#1A2038; color:#fff; }
+.save-btn{
+  width:100%; padding:12px; border-radius:9px; border:none; cursor:pointer; margin-top:6px;
+  background:#1A2038; color:#fff; font-size:14px; border:1px solid rgba(255,255,255,0.1);
+}
+.save-btn:hover{ border-color:#00D9C0; }
+.status-msg{ font-size:12.5px; color:#00D9C0; margin-top:10px; height:14px; }
+
+.product-form{ display:flex; flex-direction:column; gap:12px; margin-bottom:22px; }
+.product-form .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+.chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.chip{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:5px 6px 5px 14px; border-radius:999px; background:#0E1324; border:1px solid rgba(255,255,255,0.12);
+  color:#C7CAE0; font-size:13px;
+}
+.chip.active{ background: linear-gradient(120deg,#6C5CE7,#00D9C0); color:#050614; font-weight:700; border-color:transparent; }
+.chip-label{ cursor:pointer; }
+.chip-del{
+  width:18px; height:18px; flex-shrink:0; border-radius:50%; border:none; cursor:pointer;
+  background: rgba(255,255,255,0.12); color:inherit; font-size:12px; line-height:1;
+  display:flex; align-items:center; justify-content:center; padding:0;
+}
+.chip-del:hover{ background:#FF6B6B; color:#fff; }
+.add-cat-row{ display:flex; gap:8px; }
+.add-cat-row input{ flex:1; }
+.add-cat-row button{
+  padding:0 16px; border-radius:9px; border:1px solid rgba(255,255,255,0.14); background:#1A2038; color:#fff; cursor:pointer; font-size:13px;
+}
+.add-cat-row button:hover{ border-color:#00D9C0; }
+
+.image-upload-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.upload-btn{
+  padding:10px 16px; border-radius:9px; border:1px solid rgba(255,255,255,0.14);
+  background:#1A2038; color:#fff; cursor:pointer; font-size:13px; white-space:nowrap;
+}
+.upload-btn:hover{ border-color:#00D9C0; }
+.upload-filename{ font-size:12.5px; color:#8A90AE; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; }
+.upload-preview{ width:100%; max-height:150px; object-fit:cover; border-radius:9px; }
+.add-product-btn{
+  padding:11px; border-radius:9px; border:none; cursor:pointer;
+  background: linear-gradient(120deg,#6C5CE7,#00D9C0); color:#050614; font-weight:700; font-size:14px;
+}
+.admin-product-list{ display:flex; flex-direction:column; gap:10px; }
+.admin-product-item{
+  display:flex; align-items:center; gap:12px; background:#0E1324; border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px; padding:10px 12px;
+}
+.admin-product-item img{ width:52px; height:38px; object-fit:cover; border-radius:6px; background:#1A2038; }
+.admin-product-item .info{ flex:1; min-width:0; }
+.admin-product-item .info h4{ font-size:14px; margin-bottom:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.admin-product-item .info p{ font-size:12px; color:#8A90AE; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.admin-product-item .del{
+  background:none; border:none; color:#FF6B6B; cursor:pointer; font-size:13px; padding:6px 10px;
+}
+.logout-btn{ background:none; border:1px solid rgba(255,255,255,0.14); color:#8A90AE; padding:9px 16px; border-radius:9px; cursor:pointer; font-size:13px; }
+.logout-btn:hover{ color:#fff; border-color:#FF6B6B; }
+
+/* ---------- visitor messages panel ---------- */
+.chat-panel{ display:grid; grid-template-columns: 260px 1fr; gap:16px; min-height:380px; }
+@media (max-width: 720px){ .chat-panel{ grid-template-columns:1fr; } }
+
+.conv-list{ display:flex; flex-direction:column; gap:8px; max-height:460px; overflow-y:auto; }
+.conv-item{
+  background:#0E1324; border:1px solid rgba(255,255,255,0.08); border-radius:10px;
+  padding:12px; cursor:pointer; position:relative;
+}
+.conv-item:hover{ border-color:#6C5CE7; }
+.conv-item.active{ border-color:#00D9C0; }
+.conv-item .name{ font-size:14px; font-weight:700; margin-bottom:3px; display:flex; align-items:center; gap:6px; }
+.conv-item .last{ font-size:12px; color:#8A90AE; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.conv-item .unread-dot{ width:8px; height:8px; border-radius:50%; background:#00D9C0; display:inline-block; }
+.conv-empty-list{ color:#8A90AE; font-size:13px; text-align:center; padding:24px 10px; }
+
+.conv-thread{ display:flex; flex-direction:column; background:#0E1324; border:1px solid rgba(255,255,255,0.08); border-radius:10px; min-height:380px; }
+.conv-empty{ margin:auto; color:#8A90AE; font-size:13.5px; padding:20px; text-align:center; }
+.conv-messages{ flex:1; padding:16px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; max-height:340px; }
+.conv-msg{ max-width:75%; padding:10px 14px; border-radius:14px; font-size:13.5px; line-height:1.5; }
+.conv-msg .meta{ font-size:10.5px; margin-top:4px; opacity:0.65; }
+.conv-msg.visitor{ align-self:flex-start; background:#1A2038; border:1px solid rgba(255,255,255,0.08); border-bottom-right-radius:4px; }
+.conv-msg.admin{ align-self:flex-end; background: linear-gradient(120deg,#6C5CE7,#00D9C0); color:#050614; border-bottom-left-radius:4px; }
+.conv-composer{ display:flex; gap:8px; padding:12px; border-top:1px solid rgba(255,255,255,0.08); }
+.conv-composer input{ flex:1; }
+.conv-composer button{
+  padding:10px 18px; border-radius:9px; border:none; cursor:pointer;
+  background: linear-gradient(120deg,#6C5CE7,#00D9C0); color:#050614; font-weight:700; font-size:13.5px;
+}

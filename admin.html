@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VNSR // لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Login screen -->
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <h1>VNSR // CONTROL</h1>
+    <p class="hint">لوحة التحكم الخاصة بالموقع — للمصرح لهم فقط.</p>
+    <div class="field">
+      <label>اسم المستخدم</label>
+      <input type="text" id="loginUser" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" id="loginPass" autocomplete="current-password">
+    </div>
+    <button class="login-btn" id="loginBtn">دخول</button>
+    <div class="login-error" id="loginError">بيانات الدخول غير صحيحة.</div>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div class="admin-shell" id="dashboard" style="display:none;">
+  <div class="admin-topbar">
+    <div class="brand">VNSR // CONTROL PANEL</div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <a href="index.html" class="back">↩ رجوع للموقع</a>
+      <button class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <!-- left column: appearance -->
+    <div>
+      <div class="panel">
+        <h2>الألوان</h2>
+        <div class="row"><label>اللون الأساسي</label><input type="color" id="cPrimary"></div>
+        <div class="row"><label>اللون الثانوي</label><input type="color" id="cSecondary"></div>
+        <div class="row"><label>لون الخلفية</label><input type="color" id="cBg"></div>
+      </div>
+
+      <div class="panel">
+        <h2>الخط والشكل العام</h2>
+        <div class="field">
+          <label style="font-size:13px;color:#8A90AE;display:block;margin-bottom:7px;">نوع الخط</label>
+          <select id="fontSelect">
+            <option value="'Tajawal', sans-serif">Tajawal</option>
+            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+            <option value="'Segoe UI', sans-serif">Segoe UI</option>
+            <option value="Georgia, serif">Georgia</option>
+          </select>
+        </div>
+        <div class="field">
+          <label style="font-size:13px;color:#8A90AE;display:block;margin-bottom:7px;">محاذاة الصفحة الرئيسية</label>
+          <div class="seg" id="alignSeg">
+            <button data-v="right" class="align-opt">يمين</button>
+            <button data-v="center" class="align-opt">وسط</button>
+            <button data-v="left" class="align-opt">شمال</button>
+          </div>
+        </div>
+      </div>
+      <button class="save-btn" id="saveAppearance">حفظ التغييرات</button>
+      <div class="status-msg" id="appearanceStatus"></div>
+    </div>
+
+    <!-- right column: products -->
+    <div class="panel">
+      <h2>إدارة أحدث المنتجات</h2>
+      <div class="product-form">
+        <div class="field">
+          <label style="font-size:13px;color:#8A90AE;display:block;margin-bottom:7px;">التخصص (القسم اللي هيظهر فيه المنتج)</label>
+          <div class="chip-row" id="categoryChips"></div>
+          <div class="add-cat-row">
+            <input type="text" id="newCatInput" placeholder="اسم تخصص جديد">
+            <button id="addCatBtn">+ إضافة</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <input type="text" id="pTitle" placeholder="اسم المنتج">
+          <input type="text" id="pCat" placeholder="تصنيف فرعي (اختياري)">
+        </div>
+        <textarea id="pDesc" placeholder="وصف قصير" rows="2"></textarea>
+        <div class="image-upload-row">
+          <input type="file" id="pImgFile" accept="image/*" style="display:none">
+          <button type="button" class="upload-btn" id="pImgUploadBtn">📷 رفع صورة من الجهاز</button>
+          <span class="upload-filename" id="pImgFileName">لم يتم اختيار صورة</span>
+        </div>
+        <img id="pImgPreview" class="upload-preview" style="display:none;">
+        <input type="url" id="pLink" placeholder="رابط المنتج (اختياري)">
+        <button class="add-product-btn" id="addProductBtn">إضافة المنتج</button>
+      </div>
+      <div class="admin-product-list" id="adminProductList"></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:24px;">
+    <h2>رسائل الزوار</h2>
+    <div class="chat-panel">
+      <div class="conv-list" id="convList"></div>
+      <div class="conv-thread" id="convThread">
+        <div class="conv-empty">اختار محادثة من القائمة عشان تبدأ الرد.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:24px;">
+    <h2>المنشورات</h2>
+    <div class="product-form">
+      <input type="text" id="postTitle" placeholder="عنوان المنشور">
+      <textarea id="postContent" placeholder="محتوى المنشور" rows="3"></textarea>
+      <div class="image-upload-row">
+        <input type="file" id="postImgFile" accept="image/*" style="display:none">
+        <button type="button" class="upload-btn" id="postImgUploadBtn">📷 رفع صورة من الجهاز</button>
+        <span class="upload-filename" id="postImgFileName">لم يتم اختيار صورة</span>
+      </div>
+      <img id="postImgPreview" class="upload-preview" style="display:none;">
+      <input type="url" id="postLink" placeholder="رابط (اختياري)">
+      <button class="add-product-btn" id="addPostBtn">نشر</button>
+    </div>
+    <div class="admin-product-list" id="adminPostList"></div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

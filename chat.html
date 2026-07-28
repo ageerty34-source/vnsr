@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل مع فريق VNSR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+<div class="chat-shell">
+  <div class="chat-topbar">
+    <a href="index.html" class="back">↩ رجوع للموقع</a>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>فريق VNSR</span>
+    </div>
+  </div>
+
+  <!-- Name capture (first visit only) -->
+  <div class="name-gate" id="nameGate">
+    <div class="name-card">
+      <h1>قبل ما نبدأ 👋</h1>
+      <p>اكتب اسمك عشان فريق VNSR يقدر يرد عليك.</p>
+      <input type="text" id="visitorNameInput" placeholder="اسمك">
+      <button id="startChatBtn">ابدأ المحادثة</button>
+    </div>
+  </div>
+
+  <!-- Chat window -->
+  <div class="chat-window" id="chatWindow" style="display:none;">
+    <div class="messages" id="messages"></div>
+    <div class="composer">
+      <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا...">
+      <button id="sendBtn">إرسال</button>
+    </div>
+  </div>
+</div>
+
+<script src="chat.js"></script>
+</body>
+</html>
